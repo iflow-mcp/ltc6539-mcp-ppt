@@ -1,5 +1,5 @@
 [project]
-name            = "new-mcp-ppt"
+name            = "iflow-mcp_ltc6539-new-mcp-ppt"
 version         = "0.1.0"
 description     = "MCP server that turns natural language into PowerPoint"
 requires-python = ">=3.10"
@@ -16,5 +16,18 @@ dependencies = [
 
 ]
 
+[project.scripts]
+iflow-mcp_ltc6539-new-mcp-ppt = "server:main"
+
 [tool.poetry.dependencies]
 uv = "*"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["server.py"]
+
+[tool.hatch.build]
+include = ["server.py", "README.md", "pyproject.toml"]
